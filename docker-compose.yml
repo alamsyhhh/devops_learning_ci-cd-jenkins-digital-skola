@@ -1,0 +1,34 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sesi8-nestjs-backend
+    ports:
+      - '3000:3000'
+    depends_on:
+      - db
+    env_file:
+      - .env
+    networks:
+      - sesi8-network
+
+  db:
+    image: mysql:8.0
+    container_name: sesi8-mysql-db
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - '3306:3306'
+    volumes:
+      - sesi8-mysql-data:/var/lib/mysql
+    networks:
+      - sesi8-network
+
+volumes:
+  sesi8-mysql-data:
+
+networks:
+  sesi8-network:
+    driver: bridge
